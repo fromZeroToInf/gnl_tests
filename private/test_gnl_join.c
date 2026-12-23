@@ -13,10 +13,10 @@ int	main(void)
 
 	str1 = strdup(hello);
 	if (!str1)
-		return (0);
+		return (1);
 	res = gnl_join(str1, str2);
 	if (!res)
-		return (0);
+		return (1);
 	if (strcmp(exp, res) == 0)
 		count++;
 	else
@@ -42,5 +42,5 @@ int	main(void)
 		print_details(func, "NULL", "empty string", res, 3);
 
 	print_test(func, count, total);
-	return (3);
+	return (0);
 }
