@@ -84,16 +84,15 @@ printf "\nDo you want to run bonus tests from shur?"
 read -rp "[y/n] " answer
 if [ "$answer" = "y" ]; then
 	bash run_bonus_tests.sh
+fi
+printf "\nDo you want to run bonus tests from tripouille?"
+read -rp "[y/n] " answer
+if [ "$answer" = "y" ]; then
+	make -C "../tripouille/" b
 else
-	printf "\nDo you want to run bonus tests from tripouille?"
-	read -rp "[y/n] " answer
-	if [ "$answer" = "y" ]; then
-		make -C "../tripouille/" b
-	else
-		clear
-		bash anim.sh
-		clear
-	fi
+	clear
+	bash anim.sh
+	clear
 fi
 
 make fclean 1>/dev/null 2>&1
