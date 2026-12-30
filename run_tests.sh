@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 
-# Optional other line separator, as ASCII code: SEP=9 bash run_tests.sh  (9 = tab)
+
 SEP_FLAG=""
 [ -n "$SEP" ] && SEP_FLAG="-D SEP=$SEP"
 
@@ -42,7 +42,6 @@ else
 	fi
 fi
 rm -f get_next_line.o get_next_line_utils.o
-
 
 SIZES="1 2 3 5 10 42 9999 10000000"
 FAILED=0

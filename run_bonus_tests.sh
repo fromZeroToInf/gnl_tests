@@ -1,16 +1,7 @@
 #!/usr/bin/bash
 
-# Optional other line separator, as ASCII code: SEP=9 bash run_bonus_tests.sh  (9 = tab)
 SEP_FLAG=""
 [ -n "$SEP" ] && SEP_FLAG="-D SEP=$SEP"
-
-
-# Bonus-Tests mit verschiedenen BUFFER_SIZE-Werten.
-# Optional:
-#   VALGRIND=1 bash run_bonus_tests.sh  -> zusaetzlich Leck-Pruefung mit valgrind
-#   ASAN=1 bash run_bonus_tests.sh      -> AddressSanitizer: erkennt Zugriffe
-#                                          hinter das Array rest[FD_MAX]
-#                                          (valgrind sieht die nicht)
 
 for bs in 1 2 3 5 10 42 9999 10000000; do
 	echo "===== BUFFER_SIZE=$bs ====="

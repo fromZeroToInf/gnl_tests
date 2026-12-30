@@ -1,12 +1,5 @@
 #include "../tests.h"
 
-/*
-** get_next_line must return the same lines for EVERY BUFFER_SIZE.
-** The expected lines are generated from the test files themselves:
-** read the whole file and cut after every SEP (default '\n', see tests.h).
-** So changing a test file or the separator needs no change here.
-*/
-
 static char	*read_file(char *path)
 {
 	static char	content[8192];
@@ -24,7 +17,6 @@ static char	*read_file(char *path)
 	return (content);
 }
 
-/* next expected line (including SEP) or NULL at the end */
 static char	*next_expected(char *content, int *pos)
 {
 	char	*start = content + *pos;
