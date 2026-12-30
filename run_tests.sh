@@ -1,5 +1,10 @@
 #!/usr/bin/bash
 
+# Optional other line separator, as ASCII code: SEP=9 bash run_tests.sh  (9 = tab)
+SEP_FLAG=""
+[ -n "$SEP" ] && SEP_FLAG="-D SEP=$SEP"
+
+
 RED=$'\033[31m'
 GREEN=$'\033[32m'
 RESET_COLOR=$'\033[0m'
@@ -53,13 +58,13 @@ run_bins() {
 for bs in $SIZES; do
 	echo "===== BUFFER_SIZE=$bs | valgrind ====="
 	make fclean 1>/dev/null 2>&1
-	make all BUFFER_SIZE=$bs 1>/dev/null || exit 1
+	make all BUFFER_SIZE=$bs EXTRA_FLAGS="$SEP_FLAG" 1>/dev/null || exit 1
 	run_bins valgrind valgrind -q --leak-check=full --show-leak-kinds=all \
 		--child-silent-after-fork=yes --error-exitcode=9
 
 	echo "===== BUFFER_SIZE=$bs | ASan ====="
 	make fclean 1>/dev/null 2>&1
-	make all BUFFER_SIZE=$bs EXTRA_FLAGS="-fsanitize=address" 1>/dev/null || exit 1
+	make all BUFFER_SIZE=$bs EXTRA_FLAGS="-fsanitize=address $SEP_FLAG" 1>/dev/null || exit 1
 	run_bins ASan
 done
 

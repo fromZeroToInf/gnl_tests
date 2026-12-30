@@ -46,7 +46,7 @@ static char	*next_expected(t_src *s)
 
 	if (*start == '\0')
 		return (NULL);
-	nl = strchr(start, '\n');
+	nl = strchr(start, SEP);
 	if (nl)
 		len = nl - start + 1;
 	else

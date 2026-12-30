@@ -28,7 +28,7 @@ static char	*read_file(char *path, int *len)
 
 static int	expected_len(char *content, int len)
 {
-	char	*nl = strchr(content, '\n');
+	char	*nl = strchr(content, SEP);
 	int		need;
 	int		blocks;
 
