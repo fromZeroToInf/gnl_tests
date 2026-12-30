@@ -8,11 +8,7 @@
 # define RED "\033[31m"
 # define RESET "\033[0m"
 # define WIDTH "50"
-/*
-** Line separator the tests expect. Default '\n'.
-** For another separator compile with e.g. -D SEP=9 (9 = '\t'),
-** or run: SEP=9 bash run_tests.sh
-*/
+
 # ifndef SEP
 #  define SEP '\n'
 # endif
